@@ -41,7 +41,19 @@ test("évalue correctement la fenêtre de passage", () => {
   assert.equal(evaluatePassWindow(10, 15).visible, false);
 });
 
-// test("rejette une trame v1 tronquée sans champ TEMP", () => {
-//  const res = parseTelemetryFrame("SAT1|BAT:80|MODE:NOMINAL");
-//  assert.equal(res.valid, false);
-// });
+test("rejette une trame v1 tronquée sans champ TEMP", () => {
+  const res = parseTelemetryFrame("SAT1|BAT:80|MODE:NOMINAL");
+  assert.equal(res.valid, false);
+});
+
+test("rejette une trame tronquée sans champ BAT ou avec valeur non numérique", () => {
+  assert.equal(parseTelemetryFrame("SAT1|TEMP:22|MODE:NOMINAL").valid, false);
+  assert.equal(parseTelemetryFrame("SAT1|BAT:80|TEMP:|MODE:NOMINAL").valid, false);
+  assert.equal(parseTelemetryFrame("SAT1|BAT:abc|TEMP:22|MODE:NOMINAL").valid, false);
+});
+
+test("respecte les seuils d'alerte exacts (BAT < 20, TEMP > 45)", () => {
+  assert.equal(parseTelemetryFrame("SAT1|BAT:20|TEMP:45|MODE:NOMINAL").alert, false);
+  assert.equal(parseTelemetryFrame("SAT1|BAT:19|TEMP:45|MODE:NOMINAL").alert, true);
+  assert.equal(parseTelemetryFrame("SAT1|BAT:20|TEMP:46|MODE:NOMINAL").alert, true);
+});
