@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Couverture des tests — Station Sol CubeSat 3U</title>
+    <style>
+      body { font-family: system-ui, -apple-system, sans-serif; margin: 2rem auto; max-width: 900px; padding: 0 1rem; color: #1f2937; }
+      header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+      .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+      .card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; background: #f9fafb; }
+      .card strong { display: block; font-size: 1.5rem; margin-top: 0.25rem; }
+      table { width: 100%; border-collapse: collapse; }
+      th, td { border: 1px solid #e5e7eb; padding: 0.6rem 0.75rem; text-align: left; }
+      th { background: #f3f4f6; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Couverture des tests — Station Sol CubeSat 3U</h1>
+      <img src="./badges/coverage.svg" alt="Badge de couverture" />
+    </header>
+    <section class="summary">
+      <div class="card">Lignes<strong>92.3%</strong><span>72 / 78</span></div>
+      <div class="card">Branches<strong>87.1%</strong><span>27 / 31</span></div>
+      <div class="card">Fonctions<strong>100%</strong><span>3 / 3</span></div>
+    </section>
+    <table>
+      <thead>
+        <tr>
+          <th>Fichier</th>
+          <th>Lignes</th>
+          <th>Branches</th>
+          <th>Fonctions</th>
+          <th>Lignes non couvertes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>src/telemetry.js</code></td>
+          <td>92.3% (72/78)</td>
+          <td>87.1% (27/31)</td>
+          <td>100% (3/3)</td>
+          <td>29, 30, 39, 40, 71, 72</td>
+        </tr>
+      </tbody>
+    </table>
+  </body>
+</html>
