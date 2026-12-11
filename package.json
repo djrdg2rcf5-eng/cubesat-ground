@@ -9,6 +9,7 @@
   "scripts": {
     "start": "http-server src -p 4173 -c-1",
     "test:unit": "node --test tests/unit/*.test.js",
+    "test:coverage": "node scripts/coverage-badge.mjs --run",
     "test:e2e": "playwright test",
     "test": "npm run test:unit && npm run test:e2e"
   },
